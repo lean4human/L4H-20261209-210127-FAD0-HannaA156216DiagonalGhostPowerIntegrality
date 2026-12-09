@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210127-FAD0-HannaA156216DiagonalGhostPowerIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that replacing each $C_n$ by its own index power $C_n^n$ preserves integrality of the formal exponential. That is, for every $K$ and $C$ as below, does\n$$\nF_C(x)\\in\\mathbb Z[[x]]\n\\quad\\Longrightarrow\\quad\nF_{(C_n^n)_{n\\ge 1}}(x)\\in\\mathbb Z[[x]]\n$$\nhold?",
+          "title": "Hanna’s diagonal ghost-power integrality conjecture (OEIS A156216)",
+          "value": "The conjecture tests whether the integer-coefficient condition survives a nonlinear change to the logarithmic coefficients that varies with the degree. Taking $C_n$ to be the Lucas numbers gives the example in OEIS A156216."
+        },
+        "zh": {
+          "statement": "证明或否证将各项 $C_n$ 换成按自身下标取幂的 $C_n^n$ 会保持形式指数级数的整数系数性质。也就是说，对下述任意 $K$ 与 $C$，是否有\n$$\nF_C(x)\\in\\mathbb Z[[x]]\n\\quad\\Longrightarrow\\quad\nF_{(C_n^n)_{n\\ge 1}}(x)\\in\\mathbb Z[[x]]\\,?\n$$",
+          "title": "Hanna 的对角幽灵分量幂整性猜想（OEIS A156216）",
+          "value": "猜想考察形式指数的整数系数性质能否在逐次数改变对数系数的非线性变换下保持。令 $C_n$ 为 Lucas 数列，即得到 OEIS A156216 所列的特例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Internal revision #3 (30 March 2012), second %C comment, beginning “More generally” and ending “(conjecture)”.",
+        "path": "README.md",
+        "prior_credit": "Hanna’s OEIS entry states the general conjecture and supplies a coefficient recurrence for the Lucas example. Hanna is also explicitly credited with the dated logarithmic-derivative observation. The pinned TrureTuring theorem proves the universal conjecture.",
+        "revision": "c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
+        "sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6"
+      },
+      "state": "preparing",
+      "target_digest": "647016a152f4a2954221c91a65ed0d756a88915a1c7d89a33484b63234d8b931"
+    }
+  }
 }
