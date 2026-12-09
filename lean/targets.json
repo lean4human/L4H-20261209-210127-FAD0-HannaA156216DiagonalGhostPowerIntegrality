@@ -24,6 +24,30 @@
           "value": "猜想考察形式指数的整数系数性质能否在逐次数改变对数系数的非线性变换下保持。令 $C_n$ 为 Lucas 数列，即得到 OEIS A156216 所列的特例。"
         }
       },
+      "review": {
+        "boundary_cases": "The inner series has constant coefficient zero and each exponential has constant coefficient one. At degree one the diagonal power is C 1 ^ 1.",
+        "correspondence": {
+          "conclusion": "The formal exponential computed from the sequence n ↦ C_n^n has each coefficient in the canonical image of ℤ.",
+          "correspondence": "The two decoded locale statements preserve the positive indexing, formal series, coefficient meaning and forward implication of the frozen README and Target.",
+          "definitions": "The logarithmic input has coefficient C_n/n at positive degrees and zero constant term. Substitution into the formal exponential defines the two series.",
+          "hypotheses": "The characteristic-zero field supplies the divisions and integer embedding. The arithmetic antecedent is the integer-image condition on the input exponential.",
+          "reviewer": "site-review-OCdZvb3ZgT5k0o4_J2xo1kxHLE3v14_7As6josFq-4s",
+          "scope": "The single conjecture covers all sequences over the formalization’s characteristic-zero fields, with source credit to Hanna and proof credit to TrureTuring.",
+          "source_statement": "The second %C comment in OEIS A156216 internal revision #3, fixed text line 12, supplies the entire universal implication."
+        },
+        "dependencies": "The target interprets the formal operations with the three frozen Mathlib imports. The separate proof file imports the fixed TrureTuring declaration.",
+        "domains": "The target uses K : Type with Field K and CharZero K. The sequence is C : ℕ → K with only the entries at positive indices contributing.",
+        "evidence": {
+          "audit_sha256": "b4350e200b506ba778196b030f5f6af010aff389077ef8366b25e428e5595fa3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "586b2867531b0cf4cc716cb4167f4e9b185eba81ff2bf33056f67ad8cdabdc2d"
+        },
+        "nonvacuity": "The field ℚ and the sequence with every entry zero give an admissible instance whose input is the integral series 1.",
+        "preparer": "site-publication-c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
+        "reviewer": "site-review-OCdZvb3ZgT5k0o4_J2xo1kxHLE3v14_7As6josFq-4s",
+        "source_sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6",
+        "target_digest": "647016a152f4a2954221c91a65ed0d756a88915a1c7d89a33484b63234d8b931"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
         "sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "647016a152f4a2954221c91a65ed0d756a88915a1c7d89a33484b63234d8b931"
     }
   }
