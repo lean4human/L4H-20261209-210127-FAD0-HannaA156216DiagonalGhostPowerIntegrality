@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field of characteristic zero, and let $C=(C_n)_{n\\ge 1}$ be any sequence in $K$.",
+      "id": "field-sequence",
+      "lean_fragment": "∀ (K : Type) (_ : Field K) (_ : CharZero K) (C : ℕ → K),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the ordinary formal power series\n$$\nF_C(x)=\\exp\\!\\left(\\sum_{n\\ge 1} C_n\\frac{x^n}{n}\\right)\\in K[[x]].\n$$\nThe exponent has zero constant term, so the formal exponential is defined coefficientwise.",
+      "id": "formal-exponential",
+      "lean_fragment": "noncomputable def hannaA156216LogarithmicInput {K : Type*} [Field K] [CharZero K]\n    (C : ℕ → K) : PowerSeries K :=\n  PowerSeries.mk fun n => if n = 0 then 0 else C n / (n : K)\n\n/-- The literal formal exponential of the logarithmic input. -/\nnoncomputable def hannaA156216ExponentialSum {K : Type*} [Field K] [CharZero K]\n    (C : ℕ → K) : PowerSeries K :=\n  (PowerSeries.exp K).subst (hannaA156216LogarithmicInput C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $\\mathbb Z[[x]]$ means that each coefficient is in the image of the canonical map $\\mathbb Z\\to K$.",
+      "id": "coefficient-integrality",
+      "lean_fragment": "∀ n, ∃ z : ℤ, PowerSeries.coeff n f = (z : K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that replacing each $C_n$ by its own index power $C_n^n$ preserves integrality of the formal exponential. That is, for every $K$ and $C$ as below, does\n$$\nF_C(x)\\in\\mathbb Z[[x]]\n\\quad\\Longrightarrow\\quad\nF_{(C_n^n)_{n\\ge 1}}(x)\\in\\mathbb Z[[x]]\n$$\nhold?",
+      "id": "diagonal-implication",
+      "lean_fragment": "hannaA156216IntegralSeries (hannaA156216ExponentialSum C) →\n      hannaA156216IntegralSeries (hannaA156216ExponentialSum (fun n => C n ^ n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
+  "reading": {
+    "en": {
+      "contribution": "The target represents both exponentials literally, specifies the integer-image coefficient condition and quantifies the input field and sequence explicitly.",
+      "credit": "Paul D. Hanna is credited for the conjecture in the second OEIS A156216 comment. The fixed TrureTuring theorem supplies the proof of the universal implication.",
+      "motivation": "Hanna’s Lucas-number example leads to a closure question for integral formal exponentials under index-dependent powers of their logarithmic input components.",
+      "statement": "Prove or disprove that replacing each $C_n$ by its own index power $C_n^n$ preserves integrality of the formal exponential. That is, for every $K$ and $C$ as below, does\n$$\nF_C(x)\\in\\mathbb Z[[x]]\n\\quad\\Longrightarrow\\quad\nF_{(C_n^n)_{n\\ge 1}}(x)\\in\\mathbb Z[[x]]\n$$\nhold?",
+      "title": "Hanna’s diagonal ghost-power integrality conjecture (OEIS A156216)"
+    },
+    "zh": {
+      "contribution": "Lean 目标显式量化特征零域及序列，逐项定义指数内的普通幂级数，并以整数在域中的规范像表达输入和输出的整性。",
+      "credit": "Paul D. Hanna 在 OEIS A156216 第 2 条评论中提出一般猜想。固定提交中的 TrureTuring 声明证明这一全称蕴含。",
+      "motivation": "Hanna 的 Lucas 数列实例引出一般整性问题。对数级数中各分量按各自下标取幂后，考察形式指数的系数还能否全部取整数值。",
+      "statement": "证明或否证将各项 $C_n$ 换成按自身下标取幂的 $C_n^n$ 会保持形式指数级数的整数系数性质。也就是说，对下述任意 $K$ 与 $C$，是否有\n$$\nF_C(x)\\in\\mathbb Z[[x]]\n\\quad\\Longrightarrow\\quad\nF_{(C_n^n)_{n\\ge 1}}(x)\\in\\mathbb Z[[x]]\\,?\n$$",
+      "title": "Hanna 的对角幽灵分量幂整性猜想（OEIS A156216）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210127-FAD0-HannaA156216DiagonalGhostPowerIntegrality",
+  "review_scope": {
+    "boundary_cases": "The inner series has constant coefficient zero and each exponential has constant coefficient one. At degree one the diagonal power is C 1 ^ 1.",
+    "correspondence": {
+      "conclusion": "The formal exponential computed from the sequence n ↦ C_n^n has each coefficient in the canonical image of ℤ.",
+      "correspondence": "The two decoded locale statements preserve the positive indexing, formal series, coefficient meaning and forward implication of the frozen README and Target.",
+      "definitions": "The logarithmic input has coefficient C_n/n at positive degrees and zero constant term. Substitution into the formal exponential defines the two series.",
+      "hypotheses": "The characteristic-zero field supplies the divisions and integer embedding. The arithmetic antecedent is the integer-image condition on the input exponential.",
+      "reviewer": "site-review-OCdZvb3ZgT5k0o4_J2xo1kxHLE3v14_7As6josFq-4s",
+      "scope": "The single conjecture covers all sequences over the formalization’s characteristic-zero fields, with source credit to Hanna and proof credit to TrureTuring.",
+      "source_statement": "The second %C comment in OEIS A156216 internal revision #3, fixed text line 12, supplies the entire universal implication."
+    },
+    "dependencies": "The target interprets the formal operations with the three frozen Mathlib imports. The separate proof file imports the fixed TrureTuring declaration.",
+    "domains": "The target uses K : Type with Field K and CharZero K. The sequence is C : ℕ → K with only the entries at positive indices contributing.",
+    "nonvacuity": "The field ℚ and the sequence with every entry zero give an admissible instance whose input is the integral series 1.",
+    "preparer": "site-publication-c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
+    "reviewer": "site-review-OCdZvb3ZgT5k0o4_J2xo1kxHLE3v14_7As6josFq-4s",
+    "source_sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6",
+    "target_digest": "647016a152f4a2954221c91a65ed0d756a88915a1c7d89a33484b63234d8b931"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Internal revision #3 (30 March 2012), second %C comment, beginning “More generally” and ending “(conjecture)”.",
+    "path": "README.md",
+    "prior_credit": "Hanna’s OEIS entry states the general conjecture and supplies a coefficient recurrence for the Lucas example. Hanna is also explicitly credited with the dated logarithmic-derivative observation. The pinned TrureTuring theorem proves the universal conjecture.",
+    "revision": "c53b855e2c2bbe6df9acb3f6683d38dee6dc26dc",
+    "sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6"
+  },
+  "source_digest": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6",
+  "sources": {
+    "README.md": {
+      "sha256": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Algebra.Rat\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The logarithmic input has coefficient zero in degree zero and `C n / n` otherwise. -/\nnoncomputable def hannaA156216LogarithmicInput {K : Type*} [Field K] [CharZero K]\n    (C : ℕ → K) : PowerSeries K :=\n  PowerSeries.mk fun n => if n = 0 then 0 else C n / (n : K)\n\n/-- The literal formal exponential of the logarithmic input. -/\nnoncomputable def hannaA156216ExponentialSum {K : Type*} [Field K] [CharZero K]\n    (C : ℕ → K) : PowerSeries K :=\n  (PowerSeries.exp K).subst (hannaA156216LogarithmicInput C)\n\n/-- All coefficients lie in the canonical image of the integers. -/\ndef hannaA156216IntegralSeries {K : Type*} [Field K] [CharZero K]\n    (f : PowerSeries K) : Prop :=\n  ∀ n, ∃ z : ℤ, PowerSeries.coeff n f = (z : K)\n\n/-- Paul D. Hanna's second comment in OEIS A156216, internal revision 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) (_ : Field K) (_ : CharZero K) (C : ℕ → K),\n    hannaA156216IntegralSeries (hannaA156216ExponentialSum C) →\n      hannaA156216IntegralSeries (hannaA156216ExponentialSum (fun n => C n ^ n))\n",
+    "state": "preparing",
+    "target_digest": "647016a152f4a2954221c91a65ed0d756a88915a1c7d89a33484b63234d8b931"
+  },
+  "target_id": "proposition"
+}

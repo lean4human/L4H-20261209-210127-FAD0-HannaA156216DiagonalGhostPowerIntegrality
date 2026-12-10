@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes zero and negative integer values whenever those values occur in the field. The independent value at index zero is ignored.",
+      "clause": "field-sequence",
+      "conclusion": "For each such field and sequence the target asks for preservation of integral coefficients under the source’s diagonal powers.",
+      "definitions": "A positive-index source sequence is represented by the positive entries of C. Choosing its zero entry freely has no effect on either formal series.",
+      "dependencies": "Field and CharZero provide the rational scalars for the formal exponential, the integer cast and the nonzero positive natural denominators.",
+      "hypotheses": "Characteristic zero is the ambient field interpretation used to divide by n for each positive degree and to embed the integers canonically.",
+      "nonvacuity": "The rational field and the identically zero sequence are admissible, and the input exponential for this sequence is the integral constant series 1.",
+      "quantifiers": "The target universally binds K, its field and characteristic-zero instances, and every sequence C : ℕ → K, at the same universe Type as the upstream claim.",
+      "scope_and_credit": "Hanna’s second OEIS comment quantifies the general sequence implicitly. The ambient characteristic-zero field is made explicit by the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the logarithmic input is zero and its formal exponential has coefficient one. At degree one the logarithmic coefficient is C 1.",
+      "clause": "formal-exponential",
+      "conclusion": "The result of substitution is the ordinary formal series exp of the indicated sum, with coefficient indexing by the degree of x.",
+      "definitions": "PowerSeries.mk sets degree zero to zero and degree n greater than zero to C n / (n : K). PowerSeries.exp K is then substituted at that positive-order series.",
+      "dependencies": "The frozen target uses the Mathlib rational algebra, formal exponential and power-series substitution imports. Zero constant term suffices for this substitution.",
+      "hypotheses": "The inner series has zero constant term by definition. For every positive natural degree n, characteristic zero makes the denominator (n : K) nonzero.",
+      "nonvacuity": "Substituting the zero series into the formal exponential gives the constant series one, which already satisfies the coefficient condition.",
+      "quantifiers": "The formal exponential construction applies to both sequences uniformly and defines a coefficient in K at every nonnegative degree.",
+      "scope_and_credit": "The two exponential expressions are in Hanna’s comment. The named logarithmic input and substitution definitions belong to the Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is included with witness 1 for each exponential. The predicate admits zero and signed integer coefficients in other degrees.",
+      "clause": "coefficient-integrality",
+      "conclusion": "For each coefficient of the output formal exponential, the target requires an embedded integer witness, using the same predicate as for the input.",
+      "definitions": "The equality PowerSeries.coeff n f = (z : K) expresses membership in the integer image inside K, which is how the README reads ℤ[[x]].",
+      "dependencies": "The frozen target uses Mathlib PowerSeries.coeff and the canonical integer cast. The fixed upstream claim uses the shared IntegralSeries predicate.",
+      "hypotheses": "The same predicate is imposed on the input formal exponential as the sole arithmetic antecedent. The field structure supplies the integer cast.",
+      "nonvacuity": "The coefficient predicate holds for the constant series one, with integer witness one at degree zero and zero at every positive degree.",
+      "quantifiers": "For every coefficient index n in ℕ, the predicate requires an integer z for that coefficient. The witness may vary with n.",
+      "scope_and_credit": "Hanna’s comment requires integer coefficients for both series. The coefficientwise existence predicate is the direct Lean formulation of that requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one retains C 1 because the exponent is one. The degree-zero branch discards the zero-index sequence entry before either exponential is formed.",
+      "clause": "diagonal-implication",
+      "conclusion": "The arrow ends with integrality of the exponential built from C n ^ n. This is the forward implication of the second OEIS comment.",
+      "definitions": "The output sequence is fun n => C n ^ n, with its termwise base C n raised to natural exponent n and divided by n in the inner series.",
+      "dependencies": "The conclusion reuses the identical exponential and integral-series definitions. The fixed TrureTuring result proves this full implication via its claim.",
+      "hypotheses": "The arrow assumes integrality of the whole input exponential. The upstream result begins from that same premise for its arbitrary field and sequence.",
+      "nonvacuity": "For the identically zero sequence the antecedent is satisfied and each positive-index diagonal power is zero, so the consequent series is also one.",
+      "quantifiers": "For every admissible K and C, and at every coefficient degree in the conclusion, the output must meet the frozen integer-image predicate.",
+      "scope_and_credit": "The universal diagonal-power conjecture is credited to Paul D. Hanna. The pinned TrureTuring declaration supplies the subsequent Lean proof of the full implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "586b2867531b0cf4cc716cb4167f4e9b185eba81ff2bf33056f67ad8cdabdc2d",
+  "repository": "lean4human/L4H-20261209-210127-FAD0-HannaA156216DiagonalGhostPowerIntegrality",
+  "reviewer_operation": "site-review-OCdZvb3ZgT5k0o4_J2xo1kxHLE3v14_7As6josFq-4s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete fixed OEIS A156216 entry has one conjecture, in its second %C comment at line 12. The frozen README and Target cover the input sequence, both formal exponentials, the integer-image condition, the index-dependent power and the stated implication. The Lucas generating function in %N and its %F formulas supply the example and surrounding context.",
+  "source_digest": "1039d0cf66f6824912409d97d9c5b1a2c39800c0eb0d9aef8c5a3578ed955ee6",
+  "target_id": "proposition"
+}
